@@ -23,7 +23,7 @@ export type Album = {
   date: string
   dateLong: string
   location: string
-  type: "Conference" | "Hackathon" | "Community"
+  type: "Conference" | "Hackathon" | "Community" | "Workshop"
   photos: Photo[]
 }
 
@@ -315,7 +315,105 @@ const binanceTourPhotos: Photo[] = binanceTourPhotoData.map(([file, width, heigh
   }
 })
 
+// The first three photos form the archive card. The first eight open the gallery.
+const arcWorkshopPhotoData = [
+  ["CC7CAB06-63DE-48AF-AA3E-905450DEBE6E_1_201_a.jpeg", 2400, 1670, "Group portrait of the Arc Workshop attendees", "group photo"],
+  ["96321DF4-4E0A-44E0-9AEF-B855B8A2CF9A.jpeg", 2400, 1800, "Presenter introducing Arc beside the projected Arc logo", "arc introduction"],
+  ["74684411-67B7-413A-8456-B8A7BAD417D7.jpeg", 2400, 1800, "Attendees using laptops during the workshop", "hands-on"],
+  ["6D774009-695D-4B71-8D61-7B0239376A42_1_201_a.jpeg", 2400, 1774, "Presenter demonstrating Arc Studio to the room", "live demo"],
+  ["872C95E5-A500-438A-86B5-459623745DDC_1_201_a.jpeg", 2400, 1719, "Two attendees working together at a laptop", "hands-on"],
+  ["75341C76-24D9-4B5B-ABCD-89816AC95AE3.jpeg", 2400, 1800, "Attendees watching the presentation from their desks", "audience"],
+  ["BE431B83-B08E-46F4-A7EA-CC1819DD5859_1_201_a.jpeg", 1800, 2400, "Attendee holding up a workshop shirt", "merch"],
+  ["E67F8B9B-34BD-486E-9D88-6DA327AFF383.jpeg", 2400, 1800, "Attendees talking over pizza after the workshop", "networking"],
+  ["3E1000D0-3E38-4FD8-B6DC-3B6C0B5176A8_1_201_a.jpeg", 2000, 2400],
+  ["E8351C00-D04C-4E15-8F5F-CE2370B83F5C.jpeg", 2400, 1800],
+  ["64AE6868-0A5F-4A73-9C30-7390CF3D2F5F_1_201_a.jpeg", 2400, 1629],
+  ["01ACD539-8B31-4103-8B22-8CF7C78CE59D.jpeg", 1800, 2400],
+  ["7FEE048F-A352-4F1A-82A6-EB66200CF800.jpeg", 1800, 2400],
+  ["41B1536A-EEDE-45D8-BFC0-BAD4D3DA3BE6.jpeg", 2400, 1800],
+  ["F24111D2-3E0A-4E52-924A-AB77CF6230A5.jpeg", 2400, 1800],
+  ["5F974590-737D-491D-9AE4-CCE4A2CB1929.jpeg", 1800, 2400],
+  ["4CBB15EC-1F6A-4ADF-914F-5786991DE342.jpeg", 1800, 2400],
+  ["49F3ED7B-49D6-4E0C-A1B5-08EEC7D66791.jpeg", 2400, 1800],
+  ["F03F777C-295F-44BF-AD5B-C144357EC035_1_201_a.jpeg", 1903, 2400],
+  ["D24E1C7D-C615-4E51-A2DC-09BB74E4C9BC.jpeg", 2400, 1800],
+  ["C6E43785-F8CB-4E0D-9537-FCDCF3CF468B.jpeg", 2400, 1800],
+  ["B1AB30F5-9F43-466C-B20E-8C045C3D9F53.jpeg", 1800, 2400],
+  ["382876B6-2DD9-4CB3-A470-07841C60053D.jpeg", 2400, 1800],
+  ["B9EE51FA-2E0B-4E25-B911-0D2563BC025A.jpeg", 2400, 1800],
+  ["C5EE2779-41BE-46DD-B40B-642149F552C9.jpeg", 2400, 1800],
+  ["B9194B1A-A381-4671-9F68-38D6ECA32D03.jpeg", 1800, 2400],
+  ["D4A3D4E7-B3B2-4335-B007-31BF5B6ECD83.jpeg", 1800, 2400],
+  ["7F59F4A0-24BF-4B60-9496-4A325466028D.jpeg", 1800, 2400],
+  ["EDFC76D1-F4CA-4D99-ADA4-E7DD33C6165F_1_201_a.jpeg", 1700, 2400],
+  ["6E2F83D0-DAFA-4F18-9637-0171E85DFFAA.jpeg", 1800, 2400],
+  ["1D5B6FA0-B93C-4DCE-AE15-6B0388C5CC8E.jpeg", 2400, 1800],
+  ["CCE84A9B-78B2-4511-A8C2-05A32A8BA10E_1_201_a.jpeg", 2400, 1800],
+  ["0765BF65-F7F6-49E1-97A5-7602163F991A.jpeg", 2400, 1800],
+  ["B9A65DC8-7D9E-4FBF-A30C-AC129F37B96D.jpeg", 1800, 2400],
+  ["4D85D192-1936-434C-852F-BF50E0D3A6BC_1_201_a.jpeg", 2400, 1800],
+  ["82A7A7E7-4280-4316-ACFD-34F02B1531A1.jpeg", 1800, 2400],
+  ["C3C7365E-D4A6-4281-B1C8-6451609CA127_1_201_a.jpeg", 1800, 2400],
+  ["09B00864-BE28-443A-B154-FD46F75FC2C6.jpeg", 2400, 1800],
+  ["53415978-6EFD-4507-8BFE-E7B5DE10CD9A.jpeg", 1800, 2400],
+  ["99771480-4371-412D-9C1C-3C258DDF720F_1_201_a.jpeg", 1800, 2400],
+  ["3A23751E-89EE-4FD1-9FB5-34E532283F2D.jpeg", 1800, 2400],
+  ["CF0316CA-F7A0-4A8A-98E4-0EAF99684477.jpeg", 1800, 2400],
+  ["ADA3C0A7-C8EA-45B5-9C88-F2C0A263ECC4.jpeg", 1800, 2400],
+  ["5FF909AD-CDB4-4DDF-846C-E22615BAFE5C_1_201_a.jpeg", 2400, 1937],
+  ["A1F79F8B-24DC-46A2-9B34-F16425D7D8ED_1_201_a.jpeg", 2400, 1800],
+  ["373B86EC-4A13-4142-830C-5F476954D937_1_201_a.jpeg", 2400, 1530],
+  ["89B081AB-3592-4283-A06D-B8966CE3D378.jpeg", 1800, 2400],
+  ["E3DBFBB7-FA92-4486-BFF0-F3DDAD5CBB8C.jpeg", 1800, 2400],
+  ["086B72FF-CEC9-4CBD-B927-83D736F49ADD.jpeg", 1800, 2400],
+  ["A3FBCDE2-CA24-4C36-B35D-27879D97DAD1.jpeg", 1800, 2400],
+  ["7010C605-7B30-450C-8177-AD31C92BAE7A.jpeg", 1800, 2400],
+  ["DC52906A-7199-4314-9E9F-68FF9993793C.jpeg", 2400, 1800],
+  ["C308A651-6BA4-438E-8CF8-186FD3DEBB05.jpeg", 1800, 2400],
+  ["ACAD9856-6257-436D-8E0A-EE885127FF5B.jpeg", 2400, 1800],
+  ["393F93DE-B0E3-433E-92A3-4BE2650B5528.jpeg", 1800, 2400],
+  ["7A031DBA-F59A-4AB7-B949-C3FD1239F23B.jpeg", 1800, 2400],
+  ["EEDB06C6-54B5-435A-83AD-E54747770396.jpeg", 2400, 1800],
+  ["640ED071-8D6E-41F0-AE0E-64A67BE1EEAE.jpeg", 1800, 2400],
+  ["47F57983-78CA-411E-AA41-76805B9C9D76.jpeg", 1800, 2400],
+  ["63060632-A9B5-46A6-9A21-490E3E6303AE.jpeg", 1800, 2400],
+  ["E0C3BFA3-57FB-40E9-B9EF-01168A7D9BD3.jpeg", 2400, 1800],
+] satisfies readonly (readonly [filename: string, width: number, height: number, alt?: string, tag?: string])[]
+
+const arcWorkshopPhotos: Photo[] = arcWorkshopPhotoData.map(([filename, width, height, alt, tag], index) => {
+  const number = String(index + 1).padStart(5, "0")
+  const id = `arc-workshop-${number}`
+
+  return {
+    id,
+    src: `/photos/arc-workshop/${id}.jpg`,
+    alt: alt ?? `Arc Workshop at EPFL, photo ${index + 1}`,
+    filename,
+    tags: ["arc workshop", "arc studio live", "circle", "epfl", "inm 10", "onchain", ...(tag ? [tag] : [])],
+    width,
+    height,
+    takenAt: "November 26, 2026",
+    camera: "Olympus OM-D E-M10 Mark II",
+    lens: "Metadata unavailable",
+    aperture: "—",
+    shutter: "—",
+    iso: "—",
+    credit: "Zhilichenko Sofiia",
+  }
+})
+
 export const albums: Album[] = [
+  {
+    slug: "arc-workshop-2026",
+    year: 2026,
+    title: "Arc Studio Live",
+    shortTitle: "Arc Workshop",
+    date: "Nov 26, 2026",
+    dateLong: "November 26, 2026 · CET",
+    location: "INM 10 · EPFL, Lausanne",
+    type: "Workshop",
+    photos: arcWorkshopPhotos,
+  },
   {
     slug: "binance-tour-2026",
     year: 2026,
